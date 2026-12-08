@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-color MC Player logo (rounded square + play button) used inside the app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M26,0 L82,0 Q108,0 108,26 L108,82 Q108,108 82,108 L26,108 Q0,108 0,82 L0,26 Q0,0 26,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
+                    <item android:offset="0" android:color="#FF6E4BFF" />
+                    <item android:offset="0.55" android:color="#FF9F55FF" />
+                    <item android:offset="1" android:color="#FFFF4FD8" />
+                </gradient>
+            </aapt:attr>
+    </path>
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1" android:scaleY="1">
+            <!-- Faded "echo" triangle behind: a hint of speed. -->
+            <path android:fillColor="#FFFFFF" android:fillAlpha="0.35" android:pathData="M35.40,34.68 Q29.00,31.00 29.00,38.36 L29.00,69.64 Q29.00,77.00 35.40,73.32 L62.60,57.68 Q69.00,54.00 62.60,50.32 Z" />
+            <!-- The main play triangle. -->
+            <path android:fillColor="#FFFFFF" android:pathData="M46.40,34.68 Q40.00,31.00 40.00,38.36 L40.00,69.64 Q40.00,77.00 46.40,73.32 L73.60,57.68 Q80.00,54.00 73.60,50.32 Z" />
+    </group>
+</vector>

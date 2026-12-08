@@ -5,32 +5,38 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Reading videos. Only the video permission on Android 13+; the older
-         storage permission only on Android 12 and below (maxSdkVersion).
+    <!-- Reading videos and photos. Only the video + photo permissions on Android 13+;
+         the older storage permission only on Android 12 and below (maxSdkVersion).
          We do NOT use MANAGE_EXTERNAL_STORAGE: Google Play restricts it. -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <!-- Android 14+: lets users share only some videos ("Select videos"). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Android 14+: lets users share only some files ("Select photos and videos"). -->
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
 
     <application
-        android:name=".HxApplication"
+        android:name=".McApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/Theme.HxPlayer"
+        android:theme="@style/Theme.McPlayer"
         tools:targetApi="36">
 
-        <!-- The library screen (folders and videos). -->
+        <!-- Your AdMob app ID (set in app/build.gradle.kts; debug builds use Google's test ID). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
+        <!-- The library screen (folders, videos and photos). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.HxPlayer.Starting">
+            android:theme="@style/Theme.McPlayer.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

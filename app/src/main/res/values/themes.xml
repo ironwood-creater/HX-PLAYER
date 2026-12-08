@@ -2,16 +2,16 @@
 <resources>
     <!-- Main app theme. The screens are drawn by Jetpack Compose (see ui/theme/Theme.kt);
          this only sets the window background and makes the system bars see-through. -->
-    <style name="Theme.HxPlayer" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/hx_background_dark</item>
+    <style name="Theme.McPlayer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/mc_background_dark</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- Launch (splash) screen theme: dark background with the HX logo. -->
-    <style name="Theme.HxPlayer.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/hx_background_dark</item>
+    <!-- Launch (splash) screen theme: dark background with the MC Player logo. -->
+    <style name="Theme.McPlayer.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/mc_background_dark</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
-        <item name="postSplashScreenTheme">@style/Theme.HxPlayer</item>
+        <item name="postSplashScreenTheme">@style/Theme.McPlayer</item>
     </style>
 </resources>

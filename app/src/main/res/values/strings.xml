@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ALL text shown in HX Player lives here.
+  ALL text shown in MC Player lives here.
   To add a language later: in Android Studio, right-click this file >
   "Open Translations Editor" > click the globe icon and pick a language.
   Android then creates res/values-<language>/strings.xml for you to fill in.
 -->
 <resources>
-    <string name="app_name">HX Player</string>
-    <string name="cd_logo">HX Player logo</string>
+    <string name="app_name">MC Player</string>
+    <string name="cd_logo">MC Player logo</string>
 
     <!-- Permission explanation screen -->
-    <string name="permission_title">Let HX Player find your videos</string>
-    <string name="permission_body">HX Player shows the videos on this device, sorted into folders, so you can play any of them in one tap.</string>
-    <string name="permission_point_private">Your videos stay on your device. HX Player never uploads them.</string>
-    <string name="permission_point_read_only">HX Player only reads your videos. It never changes or deletes them.</string>
-    <string name="permission_point_offline">Everything works offline. No account needed.</string>
+    <string name="permission_title">Let MC Player find your videos and photos</string>
+    <string name="permission_body">MC Player shows the videos and photos on this device, sorted into folders, so you can open any of them in one tap.</string>
+    <string name="permission_point_private">Your files stay on your device. MC Player never uploads them.</string>
+    <string name="permission_point_read_only">MC Player only reads your files. It never changes or deletes them.</string>
+    <string name="permission_point_offline">Your library works offline. No account needed.</string>
     <string name="permission_allow">Allow access</string>
     <string name="permission_open_settings">Open settings</string>
-    <string name="permission_denied_forever">Access to videos is turned off. In Settings, tap Permissions, then allow Videos (or Files and media).</string>
-    <string name="partial_access_message">HX Player can see only the videos you selected.</string>
+    <string name="permission_denied_forever">Access is turned off. In Settings, tap Permissions, then allow Photos and videos (or Files and media).</string>
+    <string name="partial_access_message">MC Player can see only some of your videos and photos.</string>
     <string name="partial_access_action">Allow all</string>
 
     <!-- Library (home, folders, search) -->
@@ -28,24 +28,41 @@
     <string name="action_list_view">List view</string>
     <string name="action_back">Back</string>
     <string name="action_clear">Clear</string>
+    <string name="action_more">More options</string>
+    <string name="action_privacy_options">Privacy and ads choices</string>
     <string name="library_summary">%1$s in %2$s</string>
     <plurals name="video_count">
         <item quantity="one">%d video</item>
         <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
     </plurals>
     <plurals name="folder_count">
         <item quantity="one">%d folder</item>
         <item quantity="other">%d folders</item>
     </plurals>
     <string name="folder_root">Internal storage</string>
-    <string name="loading_videos">Looking for videos…</string>
-    <string name="empty_library_title">No videos yet</string>
-    <string name="empty_library_body">Videos you record, download or copy to this device will show up here.</string>
-    <string name="empty_folder">This folder has no videos any more.</string>
-    <string name="search_hint">Search videos</string>
-    <string name="search_start">Type a name to search all your videos.</string>
-    <string name="search_no_results">No videos match “%1$s”.</string>
-    <string name="player_coming_soon">The player arrives in Phase 2.</string>
+    <string name="loading_library">Looking for videos and photos…</string>
+    <string name="empty_library_title">No videos or photos yet</string>
+    <string name="empty_library_body">Videos and photos you record, download or copy to this device will show up here.</string>
+    <string name="empty_folder">This folder is empty now.</string>
+    <string name="empty_filter_videos">No videos in this folder.</string>
+    <string name="empty_filter_photos">No photos in this folder.</string>
+    <string name="search_hint">Search videos and photos</string>
+    <string name="search_start">Type a name to search all your videos and photos.</string>
+    <string name="search_no_results">Nothing matches “%1$s”.</string>
+    <string name="player_coming_soon">The video player arrives in Phase 2.</string>
+
+    <!-- Folder filters -->
+    <string name="filter_all">All</string>
+    <string name="filter_videos">Videos · %1$d</string>
+    <string name="filter_photos">Photos · %1$d</string>
+
+    <!-- Photo viewer -->
+    <string name="photo_position">%1$d / %2$d</string>
+    <string name="photo_load_failed">This photo can’t be opened.</string>
 
     <!-- Sorting -->
     <string name="sort_title">Sort by</string>
@@ -55,4 +72,7 @@
     <string name="sort_length">Length</string>
     <string name="sort_ascending">Ascending</string>
     <string name="sort_descending">Descending</string>
+
+    <!-- Ads -->
+    <string name="ad_label">Ad</string>
 </resources>

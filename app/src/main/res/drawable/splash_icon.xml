@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icon shown on the launch (splash) screen: gradient circle + HX mark.
+<!-- Launch-screen icon: gradient circle + play button.
      Android shows only the middle circle of this drawable (radius 36 of 108). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
@@ -14,10 +14,10 @@
                 </gradient>
             </aapt:attr>
     </path>
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.72" android:scaleY="0.72" android:translateX="-0.4">
-            <path android:fillColor="#FFFFFF" android:pathData="M28.5,39 L31.5,39 Q33,39 33,40.5 L33,67.5 Q33,69 31.5,69 L28.5,69 Q27,69 27,67.5 L27,40.5 Q27,39 28.5,39 Z" />
-            <path android:fillColor="#FFFFFF" android:pathData="M32,51 L42,51 L42,57 L32,57 Z" />
-            <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M41,39 L41,69 L61,54 Z" />
-            <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M61,54 L79,40 M61,54 L79,68" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.62" android:scaleY="0.62">
+            <!-- Faded "echo" triangle behind: a hint of speed. -->
+            <path android:fillColor="#FFFFFF" android:fillAlpha="0.35" android:pathData="M35.40,34.68 Q29.00,31.00 29.00,38.36 L29.00,69.64 Q29.00,77.00 35.40,73.32 L62.60,57.68 Q69.00,54.00 62.60,50.32 Z" />
+            <!-- The main play triangle. -->
+            <path android:fillColor="#FFFFFF" android:pathData="M46.40,34.68 Q40.00,31.00 40.00,38.36 L40.00,69.64 Q40.00,77.00 46.40,73.32 L73.60,57.68 Q80.00,54.00 73.60,50.32 Z" />
     </group>
 </vector>

@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HX Player"
+rootProject.name = "MC Player"
 include(":app")
