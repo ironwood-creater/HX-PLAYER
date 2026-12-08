@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon shown on the launch (splash) screen: gradient circle + HX mark.
+     Android shows only the middle circle of this drawable (radius 36 of 108). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54,20 A34,34 0 1,1 54,88 A34,34 0 1,1 54,20 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
+                    <item android:offset="0" android:color="#FF6E4BFF" />
+                    <item android:offset="0.55" android:color="#FF9F55FF" />
+                    <item android:offset="1" android:color="#FFFF4FD8" />
+                </gradient>
+            </aapt:attr>
+    </path>
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.72" android:scaleY="0.72" android:translateX="-0.4">
+            <path android:fillColor="#FFFFFF" android:pathData="M28.5,39 L31.5,39 Q33,39 33,40.5 L33,67.5 Q33,69 31.5,69 L28.5,69 Q27,69 27,67.5 L27,40.5 Q27,39 28.5,39 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M32,51 L42,51 L42,57 L32,57 Z" />
+            <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M41,39 L41,69 L61,54 Z" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M61,54 L79,40 M61,54 L79,68" />
+    </group>
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon foreground layer: the white "HX + play" mark, kept inside the
+     adaptive-icon safe zone so no launcher shape cuts it off.
+     Also used as the themed (monochrome) icon on Android 13+. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.8" android:scaleY="0.8" android:translateX="-0.4">
+            <path android:fillColor="#FFFFFF" android:pathData="M28.5,39 L31.5,39 Q33,39 33,40.5 L33,67.5 Q33,69 31.5,69 L28.5,69 Q27,69 27,67.5 L27,40.5 Q27,39 28.5,39 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M32,51 L42,51 L42,57 L32,57 Z" />
+            <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M41,39 L41,69 L61,54 Z" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M61,54 L79,40 M61,54 L79,68" />
+    </group>
+</vector>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ALL text shown in HX Player lives here.
+  To add a language later: in Android Studio, right-click this file >
+  "Open Translations Editor" > click the globe icon and pick a language.
+  Android then creates res/values-<language>/strings.xml for you to fill in.
+-->
+<resources>
+    <string name="app_name">HX Player</string>
+    <string name="cd_logo">HX Player logo</string>
+
+    <!-- Permission explanation screen -->
+    <string name="permission_title">Let HX Player find your videos</string>
+    <string name="permission_body">HX Player shows the videos on this device, sorted into folders, so you can play any of them in one tap.</string>
+    <string name="permission_point_private">Your videos stay on your device. HX Player never uploads them.</string>
+    <string name="permission_point_read_only">HX Player only reads your videos. It never changes or deletes them.</string>
+    <string name="permission_point_offline">Everything works offline. No account needed.</string>
+    <string name="permission_allow">Allow access</string>
+    <string name="permission_open_settings">Open settings</string>
+    <string name="permission_denied_forever">Access to videos is turned off. In Settings, tap Permissions, then allow Videos (or Files and media).</string>
+    <string name="partial_access_message">HX Player can see only the videos you selected.</string>
+    <string name="partial_access_action">Allow all</string>
+
+    <!-- Library (home, folders, search) -->
+    <string name="action_search">Search</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_grid_view">Grid view</string>
+    <string name="action_list_view">List view</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear">Clear</string>
+    <string name="library_summary">%1$s in %2$s</string>
+    <plurals name="video_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+    <string name="folder_root">Internal storage</string>
+    <string name="loading_videos">Looking for videos…</string>
+    <string name="empty_library_title">No videos yet</string>
+    <string name="empty_library_body">Videos you record, download or copy to this device will show up here.</string>
+    <string name="empty_folder">This folder has no videos any more.</string>
+    <string name="search_hint">Search videos</string>
+    <string name="search_start">Type a name to search all your videos.</string>
+    <string name="search_no_results">No videos match “%1$s”.</string>
+    <string name="player_coming_soon">The player arrives in Phase 2.</string>
+
+    <!-- Sorting -->
+    <string name="sort_title">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_date">Date</string>
+    <string name="sort_size">Size</string>
+    <string name="sort_length">Length</string>
+    <string name="sort_ascending">Ascending</string>
+    <string name="sort_descending">Descending</string>
+</resources>
