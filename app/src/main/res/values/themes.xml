@@ -8,6 +8,11 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
+    <!-- Video player theme: a plain black window, so nothing flashes before the video appears. -->
+    <style name="Theme.McPlayer.Player">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
     <!-- Launch (splash) screen theme: dark background with the MC Player logo. -->
     <style name="Theme.McPlayer.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/mc_background_dark</item>

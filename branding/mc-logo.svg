@@ -1,7 +1,7 @@
 <!--
   MC Player logo (master file, 108 x 108 units). Original design: a rounded play
-  button with a faded "echo" triangle behind it. No letters.
+  button: one white play triangle on the brand gradient. No letters.
   Brand gradient: #6E4BFF -> #9F55FF -> #FF4FD8 (Electric Violet to pink).
   The Android icon files in app/src/main/res use these same shapes.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E4BFF"/><stop offset="0.55" stop-color="#9F55FF"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#g)"/><g transform="translate(54 54) scale(1.0) translate(-54 -54)"><path d="M35.40,34.68 Q29.00,31.00 29.00,38.36 L29.00,69.64 Q29.00,77.00 35.40,73.32 L62.60,57.68 Q69.00,54.00 62.60,50.32 Z" fill="#fff" fill-opacity="0.35"/><path d="M46.40,34.68 Q40.00,31.00 40.00,38.36 L40.00,69.64 Q40.00,77.00 46.40,73.32 L73.60,57.68 Q80.00,54.00 73.60,50.32 Z" fill="#fff"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E4BFF"/><stop offset="0.55" stop-color="#9F55FF"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#g)"/><g transform="translate(54 54) scale(1.1) translate(-54 -54)"><path d="M46.40,34.68 Q40.00,31.00 40.00,38.36 L40.00,69.64 Q40.00,77.00 46.40,73.32 L73.60,57.68 Q80.00,54.00 73.60,50.32 Z" fill="#fff"/></g></svg>

@@ -16,8 +16,8 @@ Free, with ads (Google AdMob).
 | Phase | What it adds | Status |
 |---|---|---|
 | 1 | Project setup, logo, launch screen, permission screen, library of videos **and photos** (folders, list/grid, sort, search, filters), photo viewer, ads (banner, ad cards, consent form) | ✅ Done |
-| 2 | Basic player (ExoPlayer + FFmpeg audio decoder), full-screen ad after a video | ⏳ Next |
-| 3 | Gestures and player controls | |
+| 2 | Basic player (ExoPlayer + FFmpeg audio decoder), full-screen ad after a video, About and licences screen | ✅ Done |
+| 3 | Gestures and player controls | ⏳ Next |
 | 4 | Subtitles and audio tracks | |
 | 5 | Resume playback, picture-in-picture, background play | |
 | 6 | Network streams and settings | |
@@ -42,9 +42,40 @@ app/src/main/java/com/mcplayer/app/
 │   ├── permission/           "Allow access" explanation screen
 │   ├── library/              Home, folder and search screens + their ViewModel
 │   ├── photo/                Full-screen photo viewer (swipe, pinch/double-tap zoom)
+│   ├── player/               The video player (see below)
+│   ├── about/                About screen and open-source licences
 │   └── McApp.kt              Navigation between screens
 └── util/Formatters.kt        "1:02:03", "1080p", "4032 × 3024" labels
+
+ffmpeg/                       Extra audio decoders (AC3, E-AC3, DTS, TrueHD…), see ffmpeg/native/README.md
 ```
+
+## The video player
+
+The player lives in `app/src/main/java/com/mcplayer/app/ui/player/`:
+
+| File | What it does |
+|---|---|
+| `PlayerActivity.kt` | The full-screen player window. Also opens videos from other apps ("Open with MC Player"). |
+| `PlayerScreen.kt` | What you see: play/pause, ±10 s, seek bar, title, error and notice messages. |
+| `PlayerViewModel.kt` | Holds the player while the phone rotates, and turns its state into what the screen shows. |
+| `PlayerSetup.kt` | Builds ExoPlayer: hardware decoders first, software decoders if they fail, FFmpeg for extra audio formats. |
+| `PlaybackProblems.kt` | Turns player errors into plain messages ("This file was moved or deleted", …). |
+| `PlaybackMath.kt` | Picks landscape/portrait from the video's shape; counts how long you watched. |
+
+The full-screen ad after a video is in `ads/InterstitialAds.kt`. It only shows when you leave a video
+you opened from the library, after watching it for at least 30 seconds, and at most once every 3 minutes.
+
+### FFmpeg and its licence
+
+The `ffmpeg/` module adds audio formats that many phones can't play by themselves
+(AC3, E-AC3, DTS, TrueHD, ALAC, FLAC, MP3, AAC, Vorbis, Opus, AMR and phone-call PCM).
+It contains ready-built FFmpeg 7.1.6 libraries for all four phone processor types, so you don't need to build them.
+
+FFmpeg is used under the **LGPL 2.1** licence: it's built without any GPL or "nonfree" parts and
+kept as separate `.so` files. The app's **About → Open-source licences** screen shows the licence texts.
+When you publish the app, also publish the FFmpeg source code you used (see `ffmpeg/native/README.md`
+for the exact steps and how to rebuild the libraries).
 
 Text shown to users is in `app/src/main/res/values/strings.xml`, ready for translation.
 Branding (in `branding/`):
@@ -64,11 +95,14 @@ on your computer (not inside this project), as explained at the top of `app/buil
 Run these in Android Studio's **Terminal** tab (bottom of the window), inside the project folder.
 On Windows, type `gradlew` instead of `./gradlew`.
 
-Unit tests (sorting, search, filters, ad positions, formatting) and screenshot checks:
+Unit tests (sorting, search, filters, ad rules, formatting, player, playing sample videos) and screenshot checks:
 
 ```bash
 ./gradlew testDebugUnitTest
 ```
+
+The six FFmpeg audio tests are skipped unless you first build FFmpeg for your computer
+(Linux or macOS only, about 5 minutes): `ffmpeg/native/build_host_test_libs.sh`.
 
 Re-draw the screenshots in `app/src/test/screenshots/` after changing a screen:
 
@@ -82,7 +116,7 @@ Check code for common Android mistakes:
 ./gradlew lintDebug
 ```
 
-Build an installable debug app (`app/build/outputs/apk/debug/app-debug.apk`):
+Build an installable debug app (`app/build/outputs/apk/debug/app-debug.apk`; it contains all four processor types, so it's about 38 MB):
 
 ```bash
 ./gradlew assembleDebug

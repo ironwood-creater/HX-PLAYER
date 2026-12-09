@@ -116,6 +116,11 @@ android {
     testOptions {
         // Lets the screenshot tests use the app's real strings, colors and icons.
         unitTests.isIncludeAndroidResources = true
+        // Optional: FFmpeg built for this computer, so FfmpegAudioDecodingTest can
+        // really decode AC3 / DTS. Without it that test is skipped.
+        // (Made by ffmpeg/native/build_host_test_libs.sh.)
+        val ffmpegHostLibs = rootProject.file("ffmpeg/build/host-test-libs").absolutePath
+        unitTests.all { it.systemProperty("java.library.path", ffmpegHostLibs) }
     }
 
     lint {
@@ -156,6 +161,12 @@ dependencies {
     // Thumbnails and photos
     implementation(libs.coil.compose)
 
+    // Video player: ExoPlayer, its video surface (PlayerView), and the FFmpeg
+    // audio decoder for AC3 / E-AC3 / DTS (the "ffmpeg" module in this project)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.ui)
+    implementation(project(":ffmpeg"))
+
     // Ads (AdMob) and the privacy/consent form required in Europe and the UK
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
@@ -169,5 +180,7 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.androidx.media3.test.utils)
+    testImplementation(libs.androidx.media3.test.utils.robolectric)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

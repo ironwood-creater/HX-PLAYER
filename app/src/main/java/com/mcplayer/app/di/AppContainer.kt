@@ -2,6 +2,7 @@ package com.mcplayer.app.di
 
 import android.content.Context
 import com.mcplayer.app.ads.AdsManager
+import com.mcplayer.app.ads.InterstitialAdController
 import com.mcplayer.app.data.media.MediaRepository
 import com.mcplayer.app.data.media.MediaStoreSource
 import com.mcplayer.app.data.prefs.UserPreferencesRepository
@@ -30,4 +31,7 @@ class AppContainer(context: Context) {
 
     /** Ad consent and the Google Mobile Ads SDK. */
     val adsManager: AdsManager by lazy { AdsManager(appContext) }
+
+    /** The full-screen ad that may show after a video (shared, so its "every 3 minutes" rule works app-wide). */
+    val interstitialAds: InterstitialAdController by lazy { InterstitialAdController(appContext, adsManager) }
 }

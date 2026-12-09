@@ -53,7 +53,6 @@
     <string name="search_hint">Search videos and photos</string>
     <string name="search_start">Type a name to search all your videos and photos.</string>
     <string name="search_no_results">Nothing matches “%1$s”.</string>
-    <string name="player_coming_soon">The video player arrives in Phase 2.</string>
 
     <!-- Folder filters -->
     <string name="filter_all">All</string>
@@ -72,6 +71,44 @@
     <string name="sort_length">Length</string>
     <string name="sort_ascending">Ascending</string>
     <string name="sort_descending">Descending</string>
+
+    <!-- Video player -->
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_replay">Play again</string>
+    <string name="action_seek_back">Back 10 seconds</string>
+    <string name="action_seek_forward">Forward 10 seconds</string>
+    <string name="player_untitled">Video</string>
+    <string name="player_open_failed">MC Player can’t open this file.</string>
+    <string name="player_retry">Try again</string>
+    <string name="player_close">Close</string>
+    <string name="player_error_not_found">This video can’t be found. It may have been moved or deleted.</string>
+    <string name="player_error_no_permission">MC Player isn’t allowed to open this video.</string>
+    <string name="player_error_unsupported_file">This file type isn’t supported, or the file is damaged.</string>
+    <string name="player_error_unsupported_format">This phone can’t play this video’s format.</string>
+    <string name="player_error_audio">The sound stopped working. Try again.</string>
+    <string name="player_error_other">Something went wrong while playing this video.</string>
+    <string name="player_notice_no_picture">Sound only: this phone can’t show this video’s picture (%1$s).</string>
+    <string name="player_notice_no_sound">No sound: this video’s sound format (%1$s) isn’t supported.</string>
+
+    <!-- About and licenses -->
+    <string name="action_about">About MC Player</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_tagline">Plays your videos and shows your photos. Everything stays on your device.</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_licenses_intro">MC Player is built with these open-source projects. Tap one to read its license.</string>
+    <string name="license_ffmpeg_title">FFmpeg 7.1.6</string>
+    <string name="license_ffmpeg_body">This software uses code of FFmpeg (ffmpeg.org) licensed under the LGPL version 2.1 or later, to play AC3, E-AC3, DTS and other sound formats. FFmpeg is included unchanged, as separate libraries. Its source code can be downloaded at github.com/FFmpeg/FFmpeg/tree/n7.1.6.</string>
+    <string name="license_media3_title">AndroidX Media3 (ExoPlayer)</string>
+    <string name="license_media3_body">The video player engine, and the bridge to FFmpeg. © The Android Open Source Project. Apache License 2.0.</string>
+    <string name="license_androidx_title">Jetpack Compose and AndroidX</string>
+    <string name="license_androidx_body">The app’s screens and building blocks. © The Android Open Source Project. Apache License 2.0.</string>
+    <string name="license_kotlin_title">Kotlin and kotlinx</string>
+    <string name="license_kotlin_body">The programming language and its libraries. © JetBrains s.r.o. and Kotlin Programming Language contributors. Apache License 2.0.</string>
+    <string name="license_coil_title">Coil</string>
+    <string name="license_coil_body">Loads thumbnails and photos. © Coil Contributors. Apache License 2.0.</string>
+    <string name="license_lgpl_name">GNU LGPL 2.1</string>
+    <string name="license_apache_name">Apache License 2.0</string>
 
     <!-- Ads -->
     <string name="ad_label">Ad</string>

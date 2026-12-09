@@ -17,3 +17,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "MC Player"
 include(":app")
+// FFmpeg audio decoder (AC3, E-AC3, DTS...). See ffmpeg/native/README.md.
+include(":ffmpeg")

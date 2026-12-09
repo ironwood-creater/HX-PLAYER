@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Search
@@ -17,8 +18,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -79,8 +78,8 @@ fun HomeScreen(
     onSearchClick: () -> Unit,
     onFolderClick: (MediaFolder) -> Unit,
     onPrivacyOptionsClick: () -> Unit,
+    onAboutClick: () -> Unit,
     modifier: Modifier = Modifier,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     adSlot: @Composable (slot: Int, modifier: Modifier) -> Unit = { _, slotModifier -> NativeAdPlaceholder(slotModifier) },
 ) {
     var showSortSheet by rememberSaveable { mutableStateOf(false) }
@@ -98,7 +97,11 @@ fun HomeScreen(
                     }
                     ViewModeButton(state.viewMode, onToggleViewMode)
                     SortButton(onClick = { showSortSheet = true })
-                    if (privacyOptionsRequired) OverflowMenu(onPrivacyOptionsClick)
+                    OverflowMenu(
+                        privacyOptionsRequired = privacyOptionsRequired,
+                        onPrivacyOptionsClick = onPrivacyOptionsClick,
+                        onAboutClick = onAboutClick,
+                    )
                 },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -107,7 +110,6 @@ fun HomeScreen(
             )
         },
         bottomBar = { BottomBannerBar(visible = showAds) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
         PullToRefreshBox(
             isRefreshing = state.isRefreshing,
@@ -180,19 +182,34 @@ fun HomeScreen(
 
 /** The ⋮ menu. For now it holds "Privacy and ads choices" (Settings joins it in a later phase). */
 @Composable
-private fun OverflowMenu(onPrivacyOptionsClick: () -> Unit) {
+private fun OverflowMenu(
+    privacyOptionsRequired: Boolean,
+    onPrivacyOptionsClick: () -> Unit,
+    onAboutClick: () -> Unit,
+) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
             Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.action_more))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            // Shown only to people whose privacy law lets them change their ad choice.
+            if (privacyOptionsRequired) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_privacy_options)) },
+                    leadingIcon = { Icon(Icons.Rounded.PrivacyTip, contentDescription = null) },
+                    onClick = {
+                        expanded = false
+                        onPrivacyOptionsClick()
+                    },
+                )
+            }
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.action_privacy_options)) },
-                leadingIcon = { Icon(Icons.Rounded.PrivacyTip, contentDescription = null) },
+                text = { Text(stringResource(R.string.action_about)) },
+                leadingIcon = { Icon(Icons.Rounded.Info, contentDescription = null) },
                 onClick = {
                     expanded = false
-                    onPrivacyOptionsClick()
+                    onAboutClick()
                 },
             )
         }

@@ -19,8 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -74,7 +72,6 @@ fun FolderScreen(
     onSortOrderChange: (SortOrder) -> Unit,
     onItemClick: (MediaItem) -> Unit,
     modifier: Modifier = Modifier,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     initialFilter: MediaFilter = MediaFilter.All,
 ) {
     var showSortSheet by rememberSaveable { mutableStateOf(false) }
@@ -115,7 +112,6 @@ fun FolderScreen(
             )
         },
         bottomBar = { BottomBannerBar(visible = showAds) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
         val contentModifier = Modifier
             .fillMaxSize()

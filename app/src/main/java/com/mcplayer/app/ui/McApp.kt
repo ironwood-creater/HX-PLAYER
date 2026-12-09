@@ -7,16 +7,14 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -25,11 +23,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.mcplayer.app.R
 import com.mcplayer.app.ads.AdsManager
 import com.mcplayer.app.ads.NativeAdSlot
 import com.mcplayer.app.ads.NativeAdsViewModel
 import com.mcplayer.app.data.model.MediaItem
+import com.mcplayer.app.ui.about.AboutScreen
+import com.mcplayer.app.ui.about.LicenseTextScreen
+import com.mcplayer.app.ui.about.OpenSourceLicense
 import com.mcplayer.app.ui.library.FolderScreen
 import com.mcplayer.app.ui.library.HomeScreen
 import com.mcplayer.app.ui.library.LibraryViewModel
@@ -37,7 +37,7 @@ import com.mcplayer.app.ui.library.SearchScreen
 import com.mcplayer.app.ui.permission.MediaAccess
 import com.mcplayer.app.ui.permission.MediaPermissionGate
 import com.mcplayer.app.ui.photo.PhotoViewerScreen
-import kotlinx.coroutines.launch
+import com.mcplayer.app.ui.player.PlayerActivity
 import kotlinx.serialization.Serializable
 
 /*
@@ -56,6 +56,14 @@ data object SearchRoute
 /** The photo viewer, opened on one photo of one folder. */
 @Serializable
 data class PhotoRoute(val folderId: Long, val photoId: Long)
+
+/** "About MC Player" with the open-source licenses. */
+@Serializable
+data object AboutRoute
+
+/** The full text of one license ([license] is an [OpenSourceLicense] name). */
+@Serializable
+data class LicenseRoute(val license: String)
 
 /** Speed of the slide/fade between screens. */
 private const val TRANSITION_MS = 260
@@ -97,8 +105,7 @@ private fun LibraryNavHost(
     val privacyOptionsRequired by adsManager.privacyOptionsRequired.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     val navController = rememberNavController()
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     // The folders are ready: the launch logo can go away.
     val currentOnReady by rememberUpdatedState(onReady)
@@ -112,15 +119,14 @@ private fun LibraryNavHost(
         onPauseOrDispose { }
     }
 
-    // Videos: the player is added in Phase 2. Photos: open the photo viewer.
-    val comingSoon = stringResource(R.string.player_coming_soon)
+    // Videos open the player; photos open the photo viewer.
+    // (Taps are ignored while this screen is already leaving, so a double tap opens one player.)
     val openItem: (MediaItem) -> Unit = { item ->
-        if (item.isPhoto) {
-            navController.navigateOnce(PhotoRoute(folderId = item.folderId, photoId = item.id))
-        } else {
-            scope.launch {
-                snackbarHostState.currentSnackbarData?.dismiss()
-                snackbarHostState.showSnackbar(comingSoon)
+        if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            if (item.isPhoto) {
+                navController.navigateOnce(PhotoRoute(folderId = item.folderId, photoId = item.id))
+            } else {
+                activity?.startActivity(PlayerActivity.newIntent(activity, item))
             }
         }
     }
@@ -149,7 +155,7 @@ private fun LibraryNavHost(
                 onSearchClick = { navController.navigateOnce(SearchRoute) },
                 onFolderClick = { folder -> navController.navigateOnce(FolderRoute(folder.id)) },
                 onPrivacyOptionsClick = { activity?.let(adsManager::showPrivacyOptions) },
-                snackbarHostState = snackbarHostState,
+                onAboutClick = { navController.navigateOnce(AboutRoute) },
                 adSlot = { slot, slotModifier -> NativeAdSlot(slot, nativeAds, slotModifier) },
             )
         }
@@ -164,7 +170,6 @@ private fun LibraryNavHost(
                 onToggleViewMode = viewModel::toggleViewMode,
                 onSortOrderChange = viewModel::setSortOrder,
                 onItemClick = openItem,
-                snackbarHostState = snackbarHostState,
             )
         }
         composable<SearchRoute> {
@@ -176,7 +181,6 @@ private fun LibraryNavHost(
                 onQueryChange = viewModel::onSearchQueryChange,
                 onBack = dropUnlessResumed { navController.popBackStack() },
                 onItemClick = openItem,
-                snackbarHostState = snackbarHostState,
             )
         }
         composable<PhotoRoute>(
@@ -188,6 +192,19 @@ private fun LibraryNavHost(
                 photos = state.folder(route.folderId)?.photos.orEmpty(),
                 startPhotoId = route.photoId,
                 isLoading = state.isLoading,
+                onBack = dropUnlessResumed { navController.popBackStack() },
+            )
+        }
+        composable<AboutRoute> {
+            AboutScreen(
+                onBack = dropUnlessResumed { navController.popBackStack() },
+                onLicenseClick = { license -> navController.navigateOnce(LicenseRoute(license.name)) },
+            )
+        }
+        composable<LicenseRoute> { entry ->
+            val route = entry.toRoute<LicenseRoute>()
+            LicenseTextScreen(
+                license = OpenSourceLicense.valueOf(route.license),
                 onBack = dropUnlessResumed { navController.popBackStack() },
             )
         }
